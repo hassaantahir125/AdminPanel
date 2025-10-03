@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 200px;
+      background: #2c3e50;
+      color: white;
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .sidebar button {
+      margin: 8px 0;
+      padding: 10px;
+      background: #34495e;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      width: 100%;
+    }
+    .sidebar button:hover {
+      background: #1abc9c;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      background: #ecf0f1;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Topbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .topbar input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .profile .avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #1abc9c;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    /* Dashboard Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      text-align: center;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      font-weight: bold;
+    }
+
+    /* Tables and lists */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    table th, table td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    table th {
+      background: #bdc3c7;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      background: white;
+      margin: 8px 0;
+      padding: 12px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Hide all pages initially */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('users')">Users</button>
+    <button onclick="showPage('orders')">Orders</button>
+    <button onclick="showPage('products')">Products</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <input type="text" placeholder="Search...">
+      <div class="profile">
+        <span>Admin</span>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="card">Total Users: 120</div>
+        <div class="card">Total Orders: 80</div>
+        <div class="card">Total Products: 45</div>
+        <div class="card">Pending Orders: 15</div>
+        <div class="card">Revenue: $12,000</div>
+        <div class="card">Shipped Orders: 60</div>
+      </div>
+    </div>
+
+    <!-- Users -->
+    <div id="users" class="page">
+      <h2>Users</h2>
+      <table>
+        <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+        <tr><td>1</td><td>John Doe</td><td>john@example.com</td></tr>
+        <tr><td>2</td><td>Jane Smith</td><td>jane@example.com</td></tr>
+      </table>
+    </div>
+
+    <!-- Orders -->
+    <div id="orders" class="page">
+      <h2>Orders</h2>
+      <ul>
+        <li>Order #101 - Pending</li>
+        <li>Order #102 - Shipped</li>
+        <li>Order #103 - Delivered</li>
+      </ul>
+    </div>
+
+    <!-- Products -->
+    <div id="products" class="page">
+      <h2>Products</h2>
+      <ul>
+        <li>Product 1 - $20</li>
+        <li>Product 2 - $35</li>
+        <li>Product 3 - $50</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+  </script>
+
+</body>
+</html>

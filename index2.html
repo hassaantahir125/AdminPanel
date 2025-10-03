@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel (Dynamic)</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; display: flex; height: 100vh; }
+    .sidebar { width: 200px; background: #2c3e50; color: white; padding: 20px 10px; display: flex; flex-direction: column; }
+    .sidebar h2 { text-align: center; margin-bottom: 20px; }
+    .sidebar button { margin: 8px 0; padding: 10px; background: #34495e; border: none; color: white; cursor: pointer; border-radius: 4px; width: 100%; }
+    .sidebar button:hover { background: #1abc9c; }
+    .main { flex: 1; padding: 20px; background: #ecf0f1; display: flex; flex-direction: column; overflow-y: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .topbar input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    .profile { display: flex; align-items: center; gap: 10px; }
+    .avatar { width: 35px; height: 35px; border-radius: 50%; background: #1abc9c; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+    .card { background: white; padding: 20px; text-align: center; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    table th, table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    table th { background: #bdc3c7; }
+    ul { list-style: none; padding: 0; }
+    ul li { background: white; margin: 8px 0; padding: 12px; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin</h2>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('users')">Users</button>
+    <button onclick="showPage('orders')">Orders</button>
+    <button onclick="showPage('products')">Products</button>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <input type="text" placeholder="Search...">
+      <div class="profile">
+        <span>Admin</span>
+        <div class="avatar">A</div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page active">
+      <h2>Dashboard</h2>
+      <div class="stats" id="statsContainer"></div>
+    </div>
+
+    <!-- Users -->
+    <div id="users" class="page">
+      <h2>Users</h2>
+      <table id="usersTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Email</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Orders -->
+    <div id="orders" class="page">
+      <h2>Orders</h2>
+      <ul id="ordersList"></ul>
+    </div>
+
+    <!-- Products -->
+    <div id="products" class="page">
+      <h2>Products</h2>
+      <ul id="productsList" class="grid"></ul>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      // Load data when page is opened
+      if (pageId === "users") loadUsers();
+      if (pageId === "orders") loadOrders();
+      if (pageId === "products") loadProducts();
+      if (pageId === "dashboard") loadStats();
+    }
+
+    // Dashboard stats
+    async function loadStats() {
+      let users = await fetch("https://dummyjson.com/users").then(res => res.json());
+      let products = await fetch("https://dummyjson.com/products").then(res => res.json());
+      let orders = await fetch("https://dummyjson.com/carts").then(res => res.json());
+
+      let statsHTML = `
+        <div class="card">Total Users: ${users.total}</div>
+        <div class="card">Total Products: ${products.total}</div>
+        <div class="card">Total Orders: ${orders.total}</div>
+      `;
+      document.getElementById("statsContainer").innerHTML = statsHTML;
+    }
+
+    // Users
+    async function loadUsers() {
+      let data = await fetch("https://dummyjson.com/users?limit=5").then(res => res.json());
+      let rows = data.users.map(u => `<tr><td>${u.id}</td><td>${u.firstName} ${u.lastName}</td><td>${u.email}</td></tr>`).join("");
+      document.querySelector("#usersTable tbody").innerHTML = rows;
+    }
+
+    // Orders
+    async function loadOrders() {
+      let data = await fetch("https://dummyjson.com/carts?limit=5").then(res => res.json());
+      let items = data.carts.map(o => `<li>Order #${o.id} - Total: $${o.total}</li>`).join("");
+      document.getElementById("ordersList").innerHTML = items;
+    }
+
+    // Products
+    async function loadProducts() {
+      let data = await fetch("https://dummyjson.com/products?limit=5").then(res => res.json());
+      let items = data.products.map(p => `<li>${p.title} - $${p.price}</li>`).join("");
+      document.getElementById("productsList").innerHTML = items;
+    }
+
+    // Load dashboard on first load
+    loadStats();
+  </script>
+</body>
+</html>
